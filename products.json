@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Little Sunny Duck",
+    "pitch": "An adorable white crochet duck with a bright yellow beak, tiny feet, and round black eyes.",
+    "label": "handmade",
+    "image": "images/little-sunny-duck.jpg"
+  },
+  {
+    "name": "Robot Buddies",
+    "pitch": "Two charming gray crochet robots with playful expressions, chunky textures, and unique little details.",
+    "label": "handmade",
+    "image": "images/robot-buddies.jpg"
+  },
+  {
+    "name": "Carrot Bunny",
+    "pitch": "A sweet white crochet bunny with pink ears and paws, holding a tiny orange carrot.",
+    "label": "handmade",
+    "image": "images/carrot-bunny.jpg"
+  },
+  {
+    "name": "Sleepy Little Deer",
+    "pitch": "A lovely beige crochet deer with closed eyes, a pink bow, and a delicate pink collar.",
+    "label": "handmade",
+    "image": "images/sleepy-little-deer.jpg"
+  },
+  {
+    "name": "Orange Sweater Bunny",
+    "pitch": "A cuddly beige crochet rabbit with long ears, a bright orange sweater, and a cute white ribbon.",
+    "label": "handmade",
+    "image": "images/orange-sweater-bunny.jpg"
+  }
+]

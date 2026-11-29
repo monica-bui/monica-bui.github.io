@@ -3,12 +3,291 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sunny</title>
+  <meta name="theme-color" content="#fff8eb">
+  <title>Sunny’s Crochet</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff8eb;
+      --ink: #35241d;
+      --honey: #ffd36c;
+      --rose: #f7d9dd;
+      --leaf: #dce7d0;
+      --plum: #603546;
+      --display: "Cooper Black", "Bookman Old Style", Georgia, serif;
+      font: 100%/1.55 "Trebuchet MS", system-ui, sans-serif;
+      scroll-padding-top: 5.5rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    body:has(dialog[open]) { overflow: hidden; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3, .brand { font-family: var(--display); line-height: 1.05; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(100% - 2rem, 71rem); margin-inline: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--paper);
+      border-bottom: 1px solid #dfcdb6;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      min-height: 4rem;
+    }
+    .brand { font-weight: bold; font-size: clamp(1rem, 3vw, 1.4rem); text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: end; gap: 0 clamp(.65rem, 3vw, 1.6rem); }
+    .nav-links a { padding-block: .65rem; text-underline-offset: .25em; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      margin-block: clamp(1rem, 3vw, 2rem) 0;
+      padding: clamp(1.35rem, 5vw, 4rem);
+      background: var(--honey);
+      border-radius: 1.6rem;
+    }
+    h1 { max-width: 9ch; font-size: clamp(3rem, 7vw, 6.4rem); letter-spacing: -.055em; }
+    .hero p { max-width: 28ch; margin-block: 1rem 1.5rem; font-size: clamp(1.05rem, 2vw, 1.3rem); }
+    .browse {
+      display: inline-block;
+      padding: .75rem 1.15rem;
+      border-radius: 99rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .browse:hover { background: var(--plum); }
+    .featured { position: relative; }
+    .featured .photo {
+      aspect-ratio: 1;
+      border: .45rem solid var(--paper);
+      border-radius: 47% 47% 1rem 1rem / 36% 36% 1rem 1rem;
+    }
+    .featured figcaption {
+      position: relative;
+      width: fit-content;
+      margin: -.8rem auto 0;
+      padding: .35rem .85rem;
+      background: var(--paper);
+      border-radius: .4rem;
+      color: var(--plum);
+      text-align: center;
+      font-weight: bold;
+    }
+    .photo { display: grid; place-items: center; overflow: hidden; background: var(--leaf); }
+    .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .featured .photo, .card .photo { position: relative; }
+    .featured .photo img, .card .photo img { position: absolute; inset: 0; }
+    .placeholder { padding: 1rem; font-weight: bold; text-align: center; }
+
+    .collection { padding-block: clamp(2.25rem, 5vw, 4.5rem); }
+    .collection h2 { margin-bottom: 1.4rem; font-size: clamp(2rem, 5vw, 3.6rem); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: clamp(1rem, 2.5vw, 1.75rem);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .card {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      background: #fffcf6;
+      border: 1px solid #dfcdb6;
+      border-radius: 1rem;
+      text-align: left;
+      overflow: hidden;
+    }
+    .card:hover { border-color: var(--plum); }
+    .card .photo { width: 100%; aspect-ratio: 4 / 3; }
+    .cards li:nth-child(even) .photo { background: var(--rose); }
+    .card-copy { display: grid; align-content: start; gap: .5rem; padding: 1rem 1.15rem 1.2rem; }
+    .card-name { font: bold 1.45rem/1.15 var(--display); }
+    .label {
+      width: fit-content;
+      padding: .12rem .55rem;
+      border-radius: 99rem;
+      background: var(--rose);
+      color: var(--plum);
+      font-size: .85rem;
+    }
+
+    dialog {
+      width: min(37rem, 100% - 2rem);
+      max-height: calc(100% - 2rem);
+      padding: 1rem;
+      border: 1px solid #dfcdb6;
+      border-radius: 1.1rem;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    dialog::backdrop { background: rgb(53 36 29 / .67); }
+    dialog form { display: flex; justify-content: end; margin-bottom: .6rem; }
+    .close { padding: .45rem .85rem; background: var(--paper); border: 1px solid currentColor; border-radius: 99rem; }
+    .detail-photo { border-radius: .65rem; min-height: 6rem; }
+    .detail-photo img { height: auto; max-height: 52dvh; object-fit: contain; }
+    dialog h2 { margin-block: .9rem .5rem; font-size: clamp(1.65rem, 5vw, 2.5rem); }
+
+    @media (max-width: 43rem) {
+      .hero { grid-template-columns: 1fr; }
+      .featured { width: min(100%, 27rem); margin-inline: auto; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      :root { scroll-behavior: smooth; }
+      .revealed { animation: reveal .45s ease-out both; }
+      @keyframes reveal {
+        from { opacity: .6; transform: translateY(.65rem); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .card { transition: transform .2s ease, border-color .2s ease; }
+      .card:hover { transform: translateY(-.25rem); }
+    }
+  </style>
 </head>
-<body>
-  <main>
-    <h1>Hello world!</h1>
-    <p>Sunny</p>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top">Sunny’s Crochet</a>
+      <div class="nav-links">
+        <a href="#featured" id="featured-link" hidden>Featured</a>
+        <a href="#collection">Collection</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="welcome">
+      <div>
+        <h1 id="welcome">Sunny’s Crochet</h1>
+        <p>Handmade crochet friends for sweet little gifts.</p>
+        <a class="browse" href="#collection">Meet the collection</a>
+      </div>
+      <figure class="featured" id="featured" hidden>
+        <div class="photo" id="featured-photo"></div>
+        <figcaption id="featured-name"></figcaption>
+      </figure>
+    </section>
+    <section class="collection" id="collection" aria-labelledby="collection-title">
+      <h2 id="collection-title">The crochet collection</h2>
+      <p id="status" role="status">Loading the collection…</p>
+      <ul class="cards" id="cards"></ul>
+    </section>
   </main>
+  <dialog id="detail" aria-labelledby="detail-name" aria-describedby="detail-pitch">
+    <form method="dialog"><button class="close" autofocus>Close</button></form>
+    <div class="photo detail-photo" id="detail-photo"></div>
+    <h2 id="detail-name"></h2>
+    <p id="detail-pitch"></p>
+  </dialog>
+  <script>
+    const cards = document.querySelector('#cards');
+    const status = document.querySelector('#status');
+    const detail = document.querySelector('#detail');
+
+    function showPhoto(container, product, lazy = false) {
+      const placeholder = document.createElement('span');
+      placeholder.className = 'placeholder';
+      placeholder.textContent = 'Photo coming soon';
+      container.replaceChildren(placeholder);
+
+      if (!product.image) return;
+      const image = document.createElement('img');
+      image.alt = product.name + '. ' + product.pitch;
+      if (lazy) image.loading = 'lazy';
+      image.addEventListener('error', () => image.replaceWith(placeholder), { once: true });
+      container.replaceChildren(image);
+      image.src = product.image;
+    }
+
+    function makeCard(product) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.className = 'card';
+      button.type = 'button';
+      button.setAttribute('aria-haspopup', 'dialog');
+      const photo = document.createElement('span');
+      photo.className = 'photo';
+      photo.setAttribute('aria-hidden', 'true');
+      showPhoto(photo, product, true);
+
+      const copy = document.createElement('span');
+      copy.className = 'card-copy';
+      for (const [className, text] of [
+        ['card-name', product.name],
+        ['label', product.label],
+        ['card-pitch', product.pitch]
+      ]) {
+        const line = document.createElement('span');
+        line.className = className;
+        line.textContent = text;
+        copy.append(line);
+      }
+
+      button.append(photo, copy);
+      button.addEventListener('click', () => {
+        document.querySelector('#detail-name').textContent = product.name;
+        document.querySelector('#detail-pitch').textContent = product.pitch;
+        showPhoto(document.querySelector('#detail-photo'), product);
+        detail.showModal();
+      });
+      item.append(button);
+      return item;
+    }
+
+    function revealCards() {
+      if (!('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: .1 });
+      for (const item of cards.children) observer.observe(item);
+    }
+
+    async function loadProducts() {
+      try {
+        const response = await fetch('products.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Product file unavailable');
+        const products = await response.json();
+        cards.replaceChildren(...products.map(makeCard));
+        status.hidden = products.length > 0;
+        status.textContent = 'The collection is empty.';
+
+        const featured = products.find(product => product.image);
+        if (featured) {
+          showPhoto(document.querySelector('#featured-photo'), featured);
+          document.querySelector('#featured-name').textContent = featured.name;
+          document.querySelector('#featured').hidden = false;
+          document.querySelector('#featured-link').hidden = false;
+        }
+        revealCards();
+      } catch {
+        status.hidden = false;
+        status.textContent = "Can't read products.json — check for a missing comma or quote.";
+      }
+    }
+
+    loadProducts();
+  </script>
 </body>
 </html>
